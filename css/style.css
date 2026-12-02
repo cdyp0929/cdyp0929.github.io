@@ -408,12 +408,6 @@ img { display: block; max-width: 100%; }
 .hero-slide--bare::after { display: none; }
 .hero-hit { position: absolute; inset: 0; z-index: 1; cursor: pointer; }
 
-/* 글자가 들어간 영상(heroText: false)은 화면 비율이 달라도 잘리지 않게 전체를 보여주고,
-   남는 여백은 첫 화면을 흐리게 깔아서 채움 → 영상 속 제목이 메뉴·버튼에 가려지지 않음 */
-.hero-slide--bare .hero-visual { background: #0b0d12; overflow: hidden; }
-.hero-slide--bare .hero-visual::before { content: ''; position: absolute; inset: -60px; background: var(--poster, none) center / cover no-repeat; filter: blur(40px) brightness(.55); }
-.hero-slide--bare .hero-visual video, .hero-slide--bare .hero-visual img { position: relative; object-fit: contain; }
-
 /* 상세 보기 열림: 스크롤바가 사라져도 상단 메뉴가 제자리에 있도록 */
 .is-locked .gnb { left: calc(50% - var(--sbw, 0px) / 2); }
 

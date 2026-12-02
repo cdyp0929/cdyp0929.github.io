@@ -11,7 +11,7 @@
     let slides = P.works.filter(w => w.featured);
     if (!slides.length) slides = P.works.slice(0, 1);
     hero.innerHTML = slides.map((w, i) => `
-      <div class="hero-slide${i === 0 ? ' is-active' : ''}${w.heroText === false ? ' hero-slide--bare' : ''}" data-theme="${w.heroTheme === 'light' ? 'light' : 'dark'}">
+      <div class="hero-slide${i === 0 ? ' is-active' : ''}${w.heroText === false ? ' hero-slide--bare' : ''}" data-theme="${w.heroTheme === 'light' ? 'light' : 'dark'}"${w.heroDarkFrom ? ` data-dark-from="${w.heroDarkFrom}"` : ''}>
         <div class="hero-visual"${w.heroText === false && w.hero ? ` style="--poster:url('${esc(w.hero)}')"` : ''}>${w.heroVideo
           ? `<video src="${esc(w.heroVideo)}" ${w.hero ? `poster="${esc(w.hero)}"` : ''} muted loop playsinline preload="auto" data-ph="빌보드 영상"></video>`
           : imgTag(w.hero, w.title, '빌보드 이미지')}</div>
@@ -34,7 +34,15 @@
         </div>
       </div>` : '');
 
-    const setTheme = el => hero.classList.toggle('hero--light', el.dataset.theme === 'light');
+    // 밝은 영상이 중간에 어두워지면(heroDarkFrom 초 이후) 버튼·글자를 다시 흰색으로
+    const setTheme = el => {
+      const v = el.querySelector('video'), from = parseFloat(el.dataset.darkFrom);
+      const dark = from && v && v.currentTime >= from;
+      hero.classList.toggle('hero--light', el.dataset.theme === 'light' && !dark);
+    };
+    $$('.hero-slide video', hero).forEach(v => v.addEventListener('timeupdate', () => {
+      const s = v.closest('.hero-slide'); if (s.classList.contains('is-active')) setTheme(s);
+    }));
     setTheme($('.hero-slide', hero));
     // 빌보드 영상: 파일이 없으면 회색 자리 표시, 보이는 슬라이드만 재생
     $$('.hero-visual video', hero).forEach(v => v.addEventListener('error', () => {
@@ -49,7 +57,8 @@
     playVideos();
     if (slides.length < 2) return;
     const els = $$('.hero-slide', hero), fill = $('.hero-fill', hero), playBtn = $('.hero-play', hero), count = $('.hero-count', hero);
-    const DURATION = 5000;
+    const DURATION = 5000;   // 이미지 슬라이드 시간. 영상 슬라이드는 영상 길이만큼
+    const dur = () => { const v = $('video', els[idx]); return v && v.duration ? v.duration * 1000 : DURATION; };
     let idx = 0, start = performance.now(), playing = true, elapsed = 0, held = false;
     const go = n => {
       els[idx].classList.remove('is-active');
@@ -63,9 +72,9 @@
     const tick = now => {
       if (playing && !held) {
         elapsed = now - start;
-        if (elapsed >= DURATION) go(idx + 1);
+        if (elapsed >= dur()) go(idx + 1);
       }
-      fill.style.width = Math.min(100, (elapsed / DURATION) * 100) + '%';
+      fill.style.width = Math.min(100, (elapsed / dur()) * 100) + '%';
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);

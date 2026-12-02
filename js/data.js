@@ -110,7 +110,13 @@ const PORTFOLIO = {
     {
       id: 'portfolio',
       category: 'web',
+      featured: true,
       title: '포트폴리오 웹사이트',
+      heroText: false,                          // 영상 안에 글자가 있어서 사이트 글자는 숨김 (화면 누르면 상세 보기)
+      heroVideo: 'images/works/portfolio/hero.mp4',
+      hero: 'images/works/portfolio/hero.jpg',
+      heroTheme: 'light',                       // 밝은 영상이라 아래 버튼을 검정으로
+      heroDarkFrom: 10,                         // 영상 10초부터 화면이 어두워져서 버튼을 다시 흰색으로
       summary: 'Figma로 설계하고 웹으로 구현한 개인 포트폴리오 사이트입니다.',
       thumbnail: 'images/works/portfolio/thumb.jpg',
       detail: 'images/works/portfolio/detail.jpg',
