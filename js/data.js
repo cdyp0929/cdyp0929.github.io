@@ -89,25 +89,6 @@ const PORTFOLIO = {
   ------------------------------------------------------------ */
   works: [
     {
-      id: 'ours',
-      category: 'mobile',
-      featured: true,
-      title: 'OURS — 우리의 시간을 맞추는 스케줄 앱',
-      heroLabel: 'OURS',
-      heroTitle: '우리의 시간을 맞추는\n스케줄 앱',
-      summary: '대화에서 시작해 캘린더로 끝나는 일정 조율 앱. 모두의 시간을 모아 바로 일정을 확정합니다.',
-      thumbnail: 'images/works/ours/thumb.jpg',
-      hero: 'images/works/ours/hero.png',
-      heroTheme: 'light',                       // 밝은 빌보드 이미지면 'light' (글자·버튼이 검정으로), 어두우면 지우기
-      logo: 'images/works/ours/logo.png',
-      detail: 'images/works/ours/detail.jpg',
-      tools: ['figma', 'photoshop', 'illustrator'],
-      period: '2026.10 – 2026.11 (5주)',
-      role: 'UI/UX 디자인 100%\n기획 · 리서치 · 프로토타이핑',
-      type: '개인 프로젝트 · Mobile App',
-    },
-
-    {
       id: 'portfolio',
       category: 'web',
       featured: true,
@@ -128,6 +109,25 @@ const PORTFOLIO = {
         { label: '사이트 보기', url: 'https://cdyp0929.github.io' },
       ],
     },
+    {
+      id: 'ours',
+      category: 'mobile',
+      featured: true,
+      title: 'OURS — 우리의 시간을 맞추는 스케줄 앱',
+      heroLabel: 'OURS',
+      heroTitle: '우리의 시간을 맞추는\n스케줄 앱',
+      summary: '대화에서 시작해 캘린더로 끝나는 일정 조율 앱. 모두의 시간을 모아 바로 일정을 확정합니다.',
+      thumbnail: 'images/works/ours/thumb.jpg',
+      hero: 'images/works/ours/hero.png',
+      heroTheme: 'light',                       // 밝은 빌보드 이미지면 'light' (글자·버튼이 검정으로), 어두우면 지우기
+      logo: 'images/works/ours/logo.png',
+      detail: 'images/works/ours/detail.jpg',
+      tools: ['figma', 'photoshop', 'illustrator'],
+      period: '2026.10 – 2026.11 (5주)',
+      role: 'UI/UX 디자인 100%\n기획 · 리서치 · 프로토타이핑',
+      type: '개인 프로젝트 · Mobile App',
+    },
+
 
     {
       id: 'polytech-film',
