@@ -183,3 +183,10 @@ function renderFooter(target, topHref = '#') {
   window.addEventListener('load', measure);
   new ResizeObserver(measure).observe(document.body);
 })();
+
+/* ---------- 최근 작품이 앞으로: 기간(period)의 마지막 날짜 기준으로 정렬 ----------
+   예) '2026.10 – 2026.11 (5주)' → 2026.11 로 계산. 날짜가 같으면 data.js 순서 그대로 */
+function byRecent(list) {
+  const key = w => { const d = String(w.period || '').match(/\d{4}\.\d{1,2}/g); if (!d) return 0; const [y, m] = d[d.length - 1].split('.'); return +y * 100 + +m; };
+  return list.map((w, i) => [w, i]).sort((a, b) => key(b[0]) - key(a[0]) || a[1] - b[1]).map(x => x[0]);
+}

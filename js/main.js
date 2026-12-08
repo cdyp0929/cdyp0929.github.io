@@ -3,7 +3,7 @@
   const P = PORTFOLIO;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const byCat = c => P.works.filter(w => w.category === c);
+  const byCat = c => byRecent(P.works.filter(w => w.category === c));   // 최근 작품이 앞으로
 
   /* ---------- HERO ---------- */
   function renderHero() {

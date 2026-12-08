@@ -27,7 +27,7 @@
   };
 
   function fill() {
-    const info = P.categories[cat], list = P.works.filter(w => w.category === cat);
+    const info = P.categories[cat], list = byRecent(P.works.filter(w => w.category === cat));   // 최근 작품이 앞으로
     document.title = `${info.title} | ${P.profile.name} 포트폴리오`;
     $('.all-title').textContent = info.title;
     $('.all-desc').textContent = info.desc;

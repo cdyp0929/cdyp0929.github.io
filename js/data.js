@@ -160,7 +160,7 @@ const PORTFOLIO = {
       thumbnail: 'images/works/icon-design/thumb.jpg',
       detail: 'images/works/icon-design/detail.jpg',
       tools: ['figma'],
-      period: '2026.12',
+      period: '2026.12 (1주)',
       role: '아이콘 디자인 · 시스템 설계 100%',
       type: '개인 작업 · 디자인 시스템',
     },
