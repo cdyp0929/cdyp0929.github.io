@@ -151,6 +151,20 @@ const PORTFOLIO = {
       ],
     },
 
+    {
+      id: 'icon-design',
+      category: 'other',
+      badge: 'Icon',
+      title: '아이콘 디자인',
+      summary: '직접 그린 공용 아이콘 58개 (Line·Fill)\n사이즈·색까지 정리한 아이콘 시스템',
+      thumbnail: 'images/works/icon-design/thumb.jpg',
+      detail: 'images/works/icon-design/detail.jpg',
+      tools: ['figma'],
+      period: '2026.12',
+      role: '아이콘 디자인 · 시스템 설계 100%',
+      type: '개인 작업 · 디자인 시스템',
+    },
+
     // 새 작품은 위 { ... }, 덩어리 하나를 통째로 복사해서 여기에 붙여넣고 내용을 바꾸세요.
     // 작품이 하나도 없는 카테고리는 메인 화면·메뉴·탭에서 자동으로 숨겨집니다.
   ],
