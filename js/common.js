@@ -72,7 +72,7 @@ function cardHTML(w, small = false) {
     <div class="card-thumb">${imgTag(w.thumbnail, w.title, '썸네일')}</div>
     <div class="card-body">
       <div>
-        <div class="card-chips"><span class="chip chip--dark">${esc(w.badge || CAT[w.category]?.label || '')}</span>${w.period ? `<span class="chip">${esc(w.period.replace(/\s*\(.*\)/, ''))}</span>` : ''}</div>
+        <div class="card-chips"><span class="chip chip--dark">${esc(w.badge || CAT[w.category]?.label || '')}</span>${w.period ? `<span class="chip">${esc(w.period.replace(/\s*\(.*\)/, ''))}</span>` : ''}${w.award ? `<span class="chip chip--award">${esc(w.awardShort || '수상')}</span>` : ''}</div>
         <h3 class="card-name" style="margin-top:24px">${esc(w.title)}</h3>
         <p class="card-desc">${esc(w.summary)}</p>
       </div>
@@ -110,6 +110,7 @@ const Modal = (() => {
       </article>
       <aside class="modal-info">
         ${w.tools?.length ? `<div class="info-row"><span>Tools</span><div class="tags">${toolTags(w.tools)}</div></div>` : ''}
+        ${w.award ? `<div class="info-row"><span>Award</span><p>${esc(w.award)}</p></div>` : ''}
         ${w.period ? `<div class="info-row"><span>Period</span><p>${esc(w.period)}</p></div>` : ''}
         ${w.role ? `<div class="info-row"><span>Role</span><p>${esc(w.role)}</p></div>` : ''}
         ${w.type ? `<div class="info-row"><span>Type</span><p>${esc(w.type)}</p></div>` : ''}

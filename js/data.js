@@ -139,13 +139,15 @@ const PORTFOLIO = {
       heroTitle: '캠퍼스의 순간,\n폴리텍의 이야기',
       heroVideo: 'images/works/polytech-film/hero.mp4',   // 빌보드 영상 (소리 없이 반복 재생)
       hero: 'images/works/polytech-film/hero.jpg',        // 영상 로딩 전에 보이는 첫 화면 (없어도 됨)
-      summary: '청년의 늦은 재출발을 담은 AI 단편 드라마 (2분 15초)\n한국폴리텍대학 영상 공모전 출품작',
+      summary: '청년의 늦은 재출발을 담은 AI 단편 드라마 (2분 15초)\n한국폴리텍대학 영상 공모전 우수상 수상작',
+      award: '한국폴리텍대학 영상 공모전 우수상',   // 상세 보기 정보 카드의 Award 칸
+      awardShort: '우수상',                     // 카드에 붙는 작은 수상 표시
       thumbnail: 'images/works/polytech-film/thumb.jpg',
       detail: 'images/works/polytech-film/detail.jpg',
       tools: ['higgsfield', 'premiere', 'aftereffects', 'figma', 'claude', 'gpt'],
       period: '2026.11',
       role: '기획 · 시나리오 · 연출 100%\nAI 영상 생성 · 편집 · 모션',
-      type: '개인 작업 · 공모전 출품 · AI 영상',
+      type: '개인 작업 · 공모전 수상 · AI 영상',
       links: [
         { label: '영상 보기', url: 'https://youtu.be/Oy4rvAch8jo' },
       ],

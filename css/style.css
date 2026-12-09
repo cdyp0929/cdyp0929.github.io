@@ -412,3 +412,6 @@ img { display: block; max-width: 100%; }
 .is-locked .gnb { left: calc(50% - var(--sbw, 0px) / 2); }
 
 .profile-bio { white-space: pre-line; }
+
+/* 수상 작품 칩 (award 가 있으면 카드에 표시) */
+.chip--award { background: #FFF6DB; border-color: #F2C94C; color: #8A6100; }
